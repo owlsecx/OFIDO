@@ -1,0 +1,8 @@
+# compiled binary
+/OFIDO
+
+# build output
+dist/
+build/
+*.test
+*.out
