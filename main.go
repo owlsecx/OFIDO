@@ -36,7 +36,7 @@ const TAGLINE = "FIDO2 / WebAuthn Inspector & Verifier"
 
 const SUBLINE = "Signatures · Attestation · MDS · RP Options · Credential Store · getInfo · Test Gen"
 
-const VERSION = "1.1"
+const VERSION = "1.0"
 
 const AUTHOR = "khaled.s.haddad"
 
