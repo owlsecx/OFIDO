@@ -9,11 +9,11 @@ CBOR · COSE · Attestation · Assertion · MDS · CTAP2 · Grade</p>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Go-1.22%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Go 1.22+"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OFIDO/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OFIDO/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -67,6 +67,8 @@ That is OFIDO.
 - **Relying-party audits** — the creation / request options your server sends
   (challenge, RP ID, user.id PII, algorithms, UV, timeout) and a stored credential
   store (duplicate ids, shared keys, weak algorithms, stale / single-key users)
+- **Auto & batch** — auto-detect an artifact and audit it (`--auto FILE`), or audit
+  every artifact in a directory in one run (`--batch DIR`)
 - **FIDO MDS** — model names, roots and status reports from an MDS3 BLOB, with
   AAGUID lookup
 - **Test-vector generation** — signed good and malicious registration / login vectors
@@ -89,7 +91,7 @@ That is OFIDO.
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OFIDO` from the
-[v1.0 release](https://github.com/owlsecx/OFIDO/releases/tag/v1.0):
+[v2.0.0 release](https://github.com/owlsecx/OFIDO/releases/tag/v2.0.0):
 
 ```bash
 chmod +x OFIDO
@@ -130,6 +132,10 @@ OFIDO --options create-options.json --origin https://example.com
 
 # audit a stored credential store
 OFIDO --credstore creds.json
+
+# auto-detect an artifact and audit it, or audit a whole directory
+OFIDO --auto cred.json --origin https://example.com
+OFIDO --batch ./artifacts --origin https://example.com
 
 # decode CBOR / inspect a COSE key / look up a model
 OFIDO --cbor a1636b65790d

@@ -19,6 +19,8 @@ var tuiActions []tuiAction
 
 func init() {
 	tuiActions = []tuiAction{
+		{"Auto-detect & audit", "point it at any artifact — it works out the rest", uiAuto},
+		{"Batch audit a folder", "auto-detect & grade every file in a directory", uiBatch},
 		{"Verify a response JSON", "PublicKeyCredential from the browser", uiResponse},
 		{"Verify a registration", "attestationObject + clientDataJSON", uiRegistration},
 		{"Verify a login", "authenticatorData + signature + key", uiLogin},
@@ -90,6 +92,31 @@ func auditCeremony(target string, c *ceremony, o checkOpts) *Report {
 		r.Stats = append([]KV{{"credentialId", base64.RawURLEncoding.EncodeToString(c.credID)}}, r.Stats...)
 	}
 	return r
+}
+
+func uiAuto() {
+	sectionHeader("Auto-Detect & Audit")
+	p := prompt("file (response / options / attestation / authData / COSE)")
+	if p == "" {
+		return
+	}
+	r, kind, err := autoFromArg(p, policy)
+	if err != nil {
+		errMsg(err.Error())
+		return
+	}
+	info("detected: " + kind)
+	fmt.Println()
+	show(r)
+}
+
+func uiBatch() {
+	sectionHeader("Batch Audit")
+	d := prompt("directory of artifacts")
+	if d == "" {
+		return
+	}
+	runBatch(d, policy, "", "")
 }
 
 func uiResponse() {

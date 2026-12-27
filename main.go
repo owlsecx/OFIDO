@@ -36,7 +36,7 @@ const TAGLINE = "FIDO2 / WebAuthn Inspector & Verifier"
 
 const SUBLINE = "Signatures · Attestation · MDS · RP Options · Credential Store · getInfo · Test Gen"
 
-const VERSION = "1.0"
+const VERSION = "2.0.0"
 
 const AUTHOR = "khaled.s.haddad"
 
@@ -150,6 +150,8 @@ func run() int {
 		credstore   = fs.String("credstore", "", "")
 		getinfo     = fs.String("getinfo", "", "")
 		gentests    = fs.String("gen-tests", "", "")
+		auto        = fs.String("auto", "", "")
+		batch       = fs.String("batch", "", "")
 	)
 	if err := fs.Parse(os.Args[1:]); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
@@ -195,6 +197,15 @@ func run() int {
 	case *ver:
 		fmt.Printf("%s v%s — %s\n", APPNAME, VERSION, TAGLINE)
 		return 0
+	case *batch != "":
+		return runBatch(*batch, o, *format, *output)
+	case *auto != "":
+		r2, kind, err := autoFromArg(*auto, o)
+		if err != nil {
+			return fail(err)
+		}
+		fmt.Fprintf(os.Stderr, "# auto-detected: %s\n", kind)
+		r = r2
 	case *self:
 		if runSelfTest() != 0 {
 			return 1
